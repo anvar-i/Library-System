@@ -112,7 +112,7 @@ public:
 
 
     // Add borrower
-    void addBorrower(string name,string surname,int borrowedBookID,int PersonID) {
+    void addBorrower(string name, string surname, int borrowedBookID, int PersonID) {
 
         Borrower newBorrower;
         newBorrower.name = name;
@@ -178,7 +178,7 @@ public:
     }
 
     // Search by PersonID and BookID
-    DoubleNode<Borrower>* getBorrower(int PersonID,int borrowedBookID) {
+    DoubleNode<Borrower>* getBorrower(int PersonID, int borrowedBookID) {
 
         DoubleNode<Borrower>* current = head;
         while (current != nullptr) {
@@ -194,7 +194,7 @@ public:
         DoubleNode<Borrower>* current = head;
         bool found = false;
 
-        cout << "\nBorrowing Records for Person ID: "<< PersonID << endl;
+        cout << "\nBorrowing Records for Person ID: " << PersonID << endl;
         cout << "----------------------------------\n";
         while (current != nullptr) {
             if (current->info.PersonID == PersonID) {
@@ -239,7 +239,7 @@ public:
                 current->info.PersonID == PersonID &&
                 current->info.borrowedBookID == borrowedBookID) {
                 // Reassign previous node
-                if (current->prev != nullptr) { current->prev->next = current->next;}
+                if (current->prev != nullptr) { current->prev->next = current->next; }
                 else head = nextNode(current);
 
                 // Reassign next node
@@ -294,12 +294,12 @@ public:
 
         // Table header
         printBorder(w1, w2, w3, w4);
-        cout << "| " << left << setw(w1) << "Name" << " | "<< left << setw(w2) << "Surname" << " | "<< left << setw(w3) << "Person ID" << " | "<< left << setw(w4) << "Book ID" << " |"<< endl;
+        cout << "| " << left << setw(w1) << "Name" << " | " << left << setw(w2) << "Surname" << " | " << left << setw(w3) << "Person ID" << " | " << left << setw(w4) << "Book ID" << " |" << endl;
         printBorder(w1, w2, w3, w4);
         // Display records
         current = head;
         while (current != nullptr) {
-            cout << "| "<< left << setw(w1) << current->info.name << " | "<< left << setw(w2) << current->info.surname << " | "<< left << setw(w3) << current->info.PersonID << " | "<< left << setw(w4) << current->info.borrowedBookID << " |"<< endl;
+            cout << "| " << left << setw(w1) << current->info.name << " | " << left << setw(w2) << current->info.surname << " | " << left << setw(w3) << current->info.PersonID << " | " << left << setw(w4) << current->info.borrowedBookID << " |" << endl;
             current = nextNode(current);
         }
         printBorder(w1, w2, w3, w4);
