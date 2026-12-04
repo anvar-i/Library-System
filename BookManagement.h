@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 using namespace std;
-
+#include "Queue.h"
 class Book {
 public:
 	int id;
@@ -12,6 +12,7 @@ public:
 	bool available;
 	Book* head;
 	Book* next;
+	Queue* waiting;
 
 	Book(int id, string name, string author, int year) {
 		this->id = id;
@@ -21,7 +22,10 @@ public:
 		this->available = true;
 		this->head = nullptr;
 		this->next = nullptr;
+		waiting = new Queue();
 	}
+
+	~Book() { delete waiting; }
 };
 
 class BookManagement {
@@ -37,7 +41,8 @@ class BookManagement {
 		swap(a->name, b->name);
 		swap(a->author, b->author);
 		swap(a->year, b->year);
-		swap(a->available, b->available);
+			(a->available, b->available);
+			swap(a->waiting, b->waiting);
 	}
 
 public:
@@ -108,6 +113,16 @@ public:
 		Book* b = Find(id);
 		if (b == nullptr) cout << "Book not found." << endl;
 		else Print(b);
+	}
+
+	bool Exist(int id) {
+		Book* b = Find(id);
+		if (b == nullptr) {
+			return false;
+		}
+		else {
+			return true;
+		}
 	}
 	void Display() {
 		if (first == nullptr) {

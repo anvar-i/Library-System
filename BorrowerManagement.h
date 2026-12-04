@@ -203,7 +203,7 @@ public:
                     cout << "Surname: " << current->info.surname << endl;
                     cout << "\nBorrowed Books:\n";
                 }
-                cout << "- Book ID: " << current->info.borrowedBookID << endl;
+                cout << "- Book ID: " << current->info.borrowedBookID<< endl;
                 found = true;
             }
             current = nextNode(current);
