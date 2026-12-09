@@ -9,6 +9,7 @@
 #include "Registration.h"
 using namespace std;
 
+//QoL methods
 int getNumber(string text) {
     int x;
     while (true) {
@@ -23,14 +24,12 @@ int getNumber(string text) {
         cout << "Please enter a number!\n";
     }
 }
-
 string getText(string text) {
     string s;
     cout << text;
     getline(cin, s);
     return s;
 }
-
 bool inQueue(Queue* q, int id) {
     Student* cur = q->head;
     while (cur != nullptr) {
@@ -40,6 +39,7 @@ bool inQueue(Queue* q, int id) {
     return false;
 }
 
+//showing menus
 void showMainMenu() {
     cout << "\n========== LIBRARY MANAGEMENT SYSTEM ==========\n";
     cout << "1. Book Management\n";
@@ -114,7 +114,6 @@ void registrationMenu(Registry& registry) {
         }
     }
 }
-
 void showBooksMenu() {
     cout << "\n---------- BOOKS ----------\n";
     cout << "1. Add book\n";
@@ -124,7 +123,6 @@ void showBooksMenu() {
     cout << "5. Sort books\n";
     cout << "0. Back\n";
 }
-
 void showBorrowersMenu() {
     cout << "\n--------- BORROWERS ---------\n";
     cout << "1. Borrow a book\n";
@@ -134,14 +132,12 @@ void showBorrowersMenu() {
     cout << "5. Show last borrower\n";
     cout << "0. Back\n";
 }
-
 void showHistoryMenu() {
     cout << "\n---------- HISTORY ----------\n";
     cout << "1. Show last operation\n";
     cout << "2. Delete last operation\n";
     cout << "0. Back\n";
 }
-
 void showQueueMenu() {
     cout << "\n------- WAITING QUEUE -------\n";
     cout << "1. Join queue for a book\n";
@@ -484,3 +480,8 @@ int main() {
 
     return 0;
 }
+
+//stack -> history
+//queue -> borrower queue
+//single linked list -> book add/delete/sort/search
+//double linked list -> borrower add/delete/edit/search

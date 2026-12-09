@@ -183,7 +183,9 @@ public:
         DoubleNode<Borrower>* current = head;
         while (current != nullptr) {
 
-            if (current->info.PersonID == PersonID && current->info.borrowedBookID == borrowedBookID) return current;
+            if (current->info.PersonID == PersonID &&
+                current->info.borrowedBookID == borrowedBookID)
+                return current;
             current = nextNode(current);
         }
         return nullptr;

@@ -70,6 +70,4 @@ public:
 	bool isEmptyHistory() {
 		return isEmpty();
 	} //isEmpty
-
-	void displayHistory() {} //NEEDS WORK
 };
